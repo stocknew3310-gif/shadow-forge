@@ -1,0 +1,10 @@
+{
+  "name": "shadowforge-ip-gate",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vercel dev" },
+  "dependencies": {
+    "@vercel/functions": "^2.0.0",
+    "firebase-admin": "^13.0.0"
+  }
+}
