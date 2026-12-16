@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shadow Forge - Ultimate Toolkit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="ptr-indicator" id="ptrIndicator"><i class="fa-solid fa-arrows-rotate"></i></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- FAKE ENCRYPTION LOADING SCREEN -->
+  <div class="encrypt-loader" id="encryptLoader">
+    <div class="encrypt-logo">SHADOWFORGE</div>
+    <div class="encrypt-sub">SECURE ENCRYPTED SESSION</div>
+    <div class="encrypt-bar-wrap"><div class="encrypt-bar" id="encryptBar"></div></div>
+    <div class="encrypt-status" id="encryptStatus">Initializing secure connection...</div>
+    <div class="encrypt-hex" id="encryptHex"></div>
+  </div>
+
+  <!-- FAKE HACKING PROGRESS OVERLAY -->
+  <div class="hack-progress-overlay" id="hackProgressOverlay">
+    <div class="hack-progress-box">
+      <div class="hack-progress-icon"><i class="fa-solid fa-user-secret"></i></div>
+      <div class="hack-progress-title" id="hackProgressTitle">INITIALIZING SECURE BREACH</div>
+      <div class="hack-progress-lines" id="hackProgressLines"></div>
+      <div class="hack-progress-bar-wrap"><div class="hack-progress-bar" id="hackProgressBar"></div></div>
+      <div class="hack-progress-percent" id="hackProgressPercent">0%</div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <header class="header">
+      <div class="header-left">
+        <i class="fa-solid fa-bars menu-icon" id="openMenuBtn"></i>
+        <img src="https://i.ibb.co/xK1x32fx/679092.webp" alt="SF Logo" class="sf-logo" id="sfLogo" />
+      </div>
+      <div class="header-right">
+        <span class="bell-wrap">
+          <i class="fa-regular fa-bell" id="notifBellBtn" title="Notifications"></i>
+          <span class="notif-badge" id="notifBadge">0</span>
+        </span>
+        <i class="fa-solid fa-moon" id="themeToggleBtn" title="Change Theme"></i>
+      </div>
+    </header>
+
+    <section id="page-home" class="page-section active">
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" class="search-box" id="homeSearchBox" placeholder="Search tools..." />
+        <i class="fa-solid fa-xmark search-clear" id="homeSearchClear"></i>
+      </div>
+      <div class="hero-banner-wrapper">
+        <div class="hero-banner"><img src="https://i.ibb.co/s9b6BMTk/679094.jpg" alt="Shadow Forge Banner" /></div>
+      </div>
+      <div class="section-title">Tools</div>
+      <div class="tools-grid">
+        <div class="tool-card" id="card-Security" onclick="showMidCard('Security')">
+          <div class="tool-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <span class="tool-name">Security</span>
+        </div>
+        <div class="tool-card" id="card-Developer" onclick="showMidCard('Developer')">
+          <div class="tool-icon"><i class="fa-solid fa-code"></i></div>
+          <span class="tool-name">Developer</span>
+        </div>
+        <div class="tool-card" id="card-Utilities" onclick="showMidCard('Utilities')">
+          <div class="tool-icon"><i class="fa-solid fa-sliders"></i></div>
+          <span class="tool-name">Utilities</span>
+        </div>
+        <div class="tool-card" id="card-More" onclick="showMidCard('More')">
+          <div class="tool-icon"><i class="fa-solid fa-grip"></i></div>
+          <span class="tool-name">More Tools</span>
+        </div>
+      </div>
+
+      <div id="homeSearchResults" style="display:none;">
+        <div class="section-title">Search Results <span id="homeSearchCount" style="font-size:11px;color:var(--text-muted);"></span></div>
+        <div class="tools-grid" id="homeSearchGrid"></div>
+      </div>
+
+      <div id="quickRow" class="quick-row" style="display:none;">
+        <div class="quick-chip" onclick="openQuickSheet('recent')"><i class="fa-solid fa-clock-rotate-left"></i> Recent</div>
+        <div class="quick-chip" onclick="openQuickSheet('favorites')"><i class="fa-solid fa-star"></i> Favorites</div>
+      </div>
+
+      <div id="mid3DContainer" class="mid-3d-wrapper" style="display:none;">
+        <div class="info-3d-card">
+          <div class="card-close-btn" onclick="closeMidCard()"><i class="fa-solid fa-xmark"></i></div>
+          <div class="card-icon" id="midCardIcon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h2 id="midCardTitle">Security Ops</h2>
+          <span class="tag" id="midCardTag">KALI LINUX · PARROT OS</span>
+          <p id="midCardDesc">ShadowForge Security Division is built on advanced offensive-security principles used by elite red teams globally.</p>
+        </div>
+      </div>
+
+      <div class="mid-3d-wrapper" style="padding-top:0;">
+        <div class="menu-form-card" style="margin-top:0;">
+          <h3>System Info</h3><span class="sub-tag">LIVE DEVICE TELEMETRY</span>
+          <div class="info-line"><span>Live Active User:</span><strong id="liveUserCount" style="color:var(--accent);">903</strong></div>
+          <div class="info-line"><span>Device Model:</span><strong id="deviceModel" style="font-size:11.5px; text-align:right;">Detecting...</strong></div>
+          <div class="info-line" style="border-bottom:none;"><span>Battery:</span><strong id="batteryLevel">--%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-tools" class="page-section">
+      <div class="search-container">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" class="search-box" id="toolsSearchBox" placeholder="Search tools..." />
+        <i class="fa-solid fa-xmark search-clear" id="toolsSearchClear"></i>
+      </div>
+      <div class="cat-tabs" id="catTabs"></div>
+      <div class="tools-grid" id="allToolsGrid" style="grid-template-columns: repeat(2, 1fr);"></div>
+    </section>
+
+    <section id="page-about" class="page-section">
+      <div class="about-full-card">
+        <h2>About ShadowForge</h2><span class="about-tag">CYBER ARCHITECTURE · EST. 2015</span>
+        <p>ShadowForge is the collective work of two cyber specialists — <strong>Ahsan</strong> and <strong>Nova</strong> — operating in the digital underground since 2015.</p>
+        <div class="about-sec-block"><h4>🛡️ Cyber Operations</h4><p>Both operators are trained in ethical hacking, penetration testing, and vulnerability research. They work extensively with Kali Linux and Parrot OS.</p></div>
+        <div class="about-sec-block"><h4>💻 Development Stack</h4><p>Python, JavaScript, C++, Bash, PHP, SQL, Solidity, HTML/CSS, Node.js, React, Cloud DB.</p></div>
+        <div class="about-sec-block"><h4>⚡ Core Architecture</h4><p>Designed with a zero-latency modular framework, encrypted cloud sync, and real-time telemetry systems for security professionals and developers worldwide.</p></div>
+        <p style="text-align:center;font-weight:600;color:var(--accent);margin-bottom:0;margin-top:14px;">ShadowForge © 2015–2026 · Ahsan × Nova</p>
+      </div>
+    </section>
+
+    <section id="page-admin" class="page-section">
+      <div class="section-title" style="margin-top:12px;">Admin Panel</div>
+      <div id="adminLoginBox" class="menu-form-card" style="margin:10px 17px;">
+        <h3>Admin Panel</h3><span class="sub-tag">SECURE LOGIN</span>
+        <input type="email" id="adminEmail" class="form-input" placeholder="Admin Email" />
+        <input type="password" id="adminPassword" class="form-input" placeholder="Password" />
+        <button class="form-btn" onclick="adminLogin()">Login to Panel</button>
+      </div>
+      <div id="adminDashboard" style="display:none; padding:0 17px;">
+        <div class="admin-tabs">
+          <div class="admin-tab active" onclick="showAdminTab('add', this)">Add Tool</div>
+          <div class="admin-tab" onclick="showAdminTab('edit', this)">Edit Tools</div>
+          <div class="admin-tab" onclick="showAdminTab('lock', this)">Lock Tools</div>
+          <div class="admin-tab" onclick="showAdminTab('delete', this)">Delete Tools</div>
+          <div class="admin-tab" onclick="showAdminTab('banip', this)">BAN IP</div>
+          <div class="admin-tab" onclick="showAdminTab('liveuser', this)">Live User</div>
+          <div class="admin-tab" onclick="showAdminTab('analytics', this)">Analytics</div>
+          <div class="admin-tab" onclick="showAdminTab('maintenance', this)">Maintenance</div>
+          <div class="admin-tab" onclick="showAdminTab('announce', this)">📢 Announce</div>
+        </div>
+        <div id="adminTabContent"></div>
+        <button class="form-btn" style="background:#ef4444; margin-top:10px;" onclick="adminLogout()">Logout</button>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><span>Home</span></div>
+      <div class="nav-item" id="nav-tools" onclick="switchTab('tools')"><i class="fa-solid fa-table-cells-large"></i><span>Tools</span></div>
+      <div class="nav-item" id="nav-about" onclick="switchTab('about')"><i class="fa-solid fa-circle-info"></i><span>About</span></div>
+      <div class="nav-item" id="nav-admin" onclick="switchTab('admin')"><i class="fa-solid fa-user-shield"></i><span>Admin</span></div>
+    </nav>
+  </div>
+
+  <div class="menu-overlay" id="menuOverlay"></div>
+  <aside class="side-menu" id="sideMenu">
+    <div class="sf-menu-header"><span class="sf-menu-title">SF_MENU</span><i class="fa-solid fa-xmark menu-close" id="closeMenuBtn"></i></div>
+    <div class="menu-list">
+      <div class="menu-option" onclick="openDevStudio()"><i class="fa-solid fa-terminal"></i><span>Developer Studio</span></div>
+      <div class="menu-option" onclick="openMenuForm('status')"><i class="fa-solid fa-server"></i><span>System Status</span></div>
+      <div class="menu-option" onclick="openMenuForm('contact')"><i class="fa-brands fa-whatsapp"></i><span>Contact Admin</span></div>
+      <div class="menu-option" onclick="openMenuForm('admin')"><i class="fa-solid fa-user-shield"></i><span>Admin Panel</span></div>
+      <div class="menu-option" id="soundToggleOption" onclick="toggleSoundEffects()">
+        <i class="fa-solid fa-volume-high" id="soundToggleIcon"></i>
+        <span>Sound Effects</span>
+        <span class="sound-state" id="soundToggleState">ON</span>
+      </div>
+      <div class="menu-option" style="margin-top:auto; margin-bottom:12px; border-color:var(--border-strong); background:var(--accent-light);" onclick="switchTab('home')"><i class="fa-solid fa-mobile-screen-button"></i><span>System Info</span></div>
+    </div>
+  </aside>
+
+  <div id="menuFormOverlay" class="menu-overlay" onclick="closeMenuForm()"></div>
+  <div id="menuFormModal" style="position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:250; padding:18px; pointer-events:none;">
+    <div class="menu-form-card" style="pointer-events:auto; width:100%; max-width:360px; margin:0;" id="menuFormContent"></div>
+  </div>
+
+  <div class="dev-studio" id="devStudio">
+    <div class="dev-header">
+      <h2><i class="fa-solid fa-code"></i> Developer Studio</h2>
+      <div class="dev-actions">
+        <button class="dev-btn run-btn" onclick="runLivePreview()"><i class="fa-solid fa-play"></i> Run Preview</button>
+        <button class="dev-btn close-dev-btn" onclick="closeDevStudio()"><i class="fa-solid fa-xmark"></i> Close</button>
+      </div>
+    </div>
+    <div class="dev-editors">
+      <div class="editor-block"><div class="editor-label"><span>HTML</span><span>index.html</span></div><textarea id="codeHTML"><!DOCTYPE html>
+<html>
+<head>
+<style>
+/* CSS yahan lag sakti hai */
+</style>
+</head>
+<body>
+  <h1>Hello ShadowForge</h1>
+  <p>Live Preview Working!</p>
+</body>
+</html></textarea></div>
+      <div class="editor-block"><div class="editor-label"><span>CSS</span><span>style.css</span></div><textarea id="codeCSS">body {
+  font-family: sans-serif;
+  background: #f0f9ff;
+  color: #0f172a;
+  padding: 20px;
+}
+h1 {
+  color: #0284c7;
+}</textarea></div>
+      <div class="editor-block"><div class="editor-label"><span>JAVASCRIPT</span><span>script.js</span></div><textarea id="codeJS">console.log("ShadowForge JS Ready");</textarea></div>
+    </div>
+  </div>
+
+  <div class="live-preview-overlay" id="livePreviewOverlay">
+    <div class="preview-bar"><span><i class="fa-solid fa-eye"></i> Live Preview</span><button onclick="closeLivePreview()">Exit Preview</button></div>
+    <iframe class="preview-frame" id="previewFrame"></iframe>
+  </div>
+
+  <div class="tool-viewer-overlay" id="toolViewerOverlay">
+    <div class="tool-viewer-bar">
+      <div class="tool-viewer-title">
+        <i class="fa-solid fa-toolbox"></i>
+        <span id="toolViewerTitle">Tool</span>
+      </div>
+      <div class="tool-viewer-actions">
+        <button class="tool-viewer-close" onclick="closeToolViewer()" title="Close Tool">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div class="viewer-loader" id="viewerLoader">
+      <div class="viewer-spinner"></div>
+      <p>Loading tool...</p>
+    </div>
+    <iframe class="tool-viewer-frame" id="toolViewerFrame" allow="clipboard-read; clipboard-write; fullscreen; autoplay; encrypted-media"></iframe>
+  </div>
+
+  <div class="action-sheet-overlay" id="actionSheetOverlay" onclick="closeActionSheet()"></div>
+  <div class="action-sheet" id="actionSheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-title" id="sheetTitle">Tool</div>
+    <div id="sheetItems"></div>
+  </div>
+
+  <div class="notif-overlay" id="notifOverlay" onclick="closeNotifPanel()"></div>
+  <aside class="notif-panel" id="notifPanel">
+    <div class="notif-header">
+      <h3><i class="fa-solid fa-bell"></i> Notifications</h3>
+      <i class="fa-solid fa-xmark notif-close" onclick="closeNotifPanel()"></i>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </aside>
+
+  <div class="maintenance-screen" id="maintenanceScreen">
+    <span class="maintenance-badge">SYSTEM MAINTENANCE</span>
+    <h1>ShadowForge is Updating</h1>
+    <p id="maintenanceMsg">Backend servers and tools are being upgraded for better performance and security. Please check back shortly.</p>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
